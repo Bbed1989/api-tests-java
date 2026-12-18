@@ -3,10 +3,6 @@ import io.restassured.path.json.JsonPath;
 import io.restassured.response.ValidatableResponse;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
-
-import java.util.concurrent.ThreadLocalRandom;
-
-import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
 
@@ -14,7 +10,7 @@ public class BookingTest {
 
     @BeforeClass
     public static void setup() {
-        RestAssured.baseURI = "https://restful-booker.herokuapp.com";
+        RestAssured.baseURI = Config.baseUrl();
     }
 
     public static String payload = """
@@ -101,10 +97,11 @@ public class BookingTest {
     String createToken() {
         String payload = """
         {
-          "username": "admin",
-          "password": "password123"
+          "username": "%s",
+          "password": "%s"
         }
-        """;
+        """.formatted(Config.userName(), Config.userPassword());
+
         return given()
                 .contentType("application/json")
                 .body(payload)
