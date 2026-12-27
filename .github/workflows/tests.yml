@@ -14,4 +14,11 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - run: mvn test
+      - run: mvn clean test
+      - run: mvn allure:report
+        if: always()
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: allure-report
+          path: target/site/allure-maven-plugin
